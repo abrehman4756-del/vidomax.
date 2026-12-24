@@ -1,0 +1,6 @@
+{
+  "name": "VidoMax",
+  "description": "Watch. Upload. Share. Enjoy. A complete video-sharing and streaming platform with resumable uploads, Shorts, live streaming chat, offline downloads, Creator Studio, and Admin Panel.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,340 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Private user account profile containing PII and personal preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 80 },
+        "username": { "type": "string", "maxLength": 40, "pattern": "^[a-zA-Z0-9_.\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "photoURL": { "type": "string", "maxLength": 600 },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "bio": { "type": "string", "maxLength": 500 },
+        "emailVerified": { "type": "boolean" },
+        "blockedUserIds": { "type": "array" },
+        "privacy": { "type": "object" },
+        "channelId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "username", "email", "role", "createdAt", "updatedAt"]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Trusted administrator grant document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 160 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedAt"]
+    },
+    "Channel": {
+      "title": "Channel",
+      "description": "Public creator channel profile with zero PII.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 80 },
+        "handle": { "type": "string", "maxLength": 40, "pattern": "^[a-zA-Z0-9_.\\-]+$" },
+        "avatarUrl": { "type": "string", "maxLength": 600 },
+        "bannerUrl": { "type": "string", "maxLength": 600 },
+        "description": { "type": "string", "maxLength": 1500 },
+        "socialLinks": { "type": "object" },
+        "subscriberCount": { "type": "number" },
+        "totalViews": { "type": "number" },
+        "videoCount": { "type": "number" },
+        "featuredVideoId": { "type": "string", "maxLength": 128 },
+        "verified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "handle", "subscriberCount", "totalViews", "videoCount", "createdAt", "updatedAt"]
+    },
+    "Video": {
+      "title": "Video",
+      "description": "Uploaded video or vertical Short record linked to real streaming media.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "channelId": { "type": "string", "maxLength": 128 },
+        "channelName": { "type": "string", "maxLength": 80 },
+        "channelAvatar": { "type": "string", "maxLength": 600 },
+        "title": { "type": "string", "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 5000 },
+        "mediaType": { "type": "string", "enum": ["video", "short"] },
+        "mediaId": { "type": "string", "maxLength": 128 },
+        "streamUrl": { "type": "string", "maxLength": 600 },
+        "downloadUrl": { "type": "string", "maxLength": 600 },
+        "fileSize": { "type": "number" },
+        "mimeType": { "type": "string", "maxLength": 100 },
+        "durationSec": { "type": "number" },
+        "thumbnailUrl": { "type": "string", "maxLength": 600 },
+        "category": { "type": "string", "maxLength": 50 },
+        "tags": { "type": "array" },
+        "hashtags": { "type": "array" },
+        "language": { "type": "string", "maxLength": 40 },
+        "captionsText": { "type": "string", "maxLength": 8000 },
+        "recordingDate": { "type": "string", "maxLength": 40 },
+        "location": { "type": "string", "maxLength": 120 },
+        "audience": { "type": "string", "enum": ["all", "kids", "adults"] },
+        "madeForKids": { "type": "boolean" },
+        "ageRestricted": { "type": "boolean" },
+        "allowComments": { "type": "boolean" },
+        "allowEmbedding": { "type": "boolean" },
+        "allowSharing": { "type": "boolean" },
+        "allowDownload": { "type": "boolean" },
+        "copyrightDeclared": { "type": "boolean" },
+        "visibility": { "type": "string", "enum": ["public", "private", "unlisted"] },
+        "status": { "type": "string", "enum": ["published", "draft", "scheduled", "removed"] },
+        "scheduledFor": { "type": "string", "maxLength": 60 },
+        "textOverlay": { "type": "string", "maxLength": 200 },
+        "musicTrack": { "type": "string", "maxLength": 120 },
+        "sourceType": { "type": "string", "enum": ["vidomax", "youtube"] },
+        "youtubeVideoId": { "type": "string", "maxLength": 40 },
+        "embeddable": { "type": "boolean" },
+        "viewsCount": { "type": "number" },
+        "likesCount": { "type": "number" },
+        "dislikesCount": { "type": "number" },
+        "commentsCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "channelId", "channelName", "title", "mediaType", "streamUrl", "thumbnailUrl", "category", "visibility", "status", "viewsCount", "likesCount", "dislikesCount", "commentsCount", "createdAt", "updatedAt"]
+    },
+    "Reaction": {
+      "title": "Reaction",
+      "description": "User like or dislike on a video.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "enum": ["like", "dislike"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "createdAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Comment or reply on a video or community post.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 80 },
+        "authorAvatar": { "type": "string", "maxLength": 600 },
+        "parentId": { "type": "string", "maxLength": 128 },
+        "text": { "type": "string", "maxLength": 1500 },
+        "likesCount": { "type": "number" },
+        "pinned": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "targetId", "ownerId", "authorName", "text", "likesCount", "pinned", "createdAt", "updatedAt"]
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "description": "Subscription linking a viewer to a channel with bell preference.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 260 },
+        "subscriberId": { "type": "string", "maxLength": 128 },
+        "channelId": { "type": "string", "maxLength": 128 },
+        "channelName": { "type": "string", "maxLength": 80 },
+        "channelAvatar": { "type": "string", "maxLength": 600 },
+        "bellMode": { "type": "string", "enum": ["all", "personalized", "none"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "subscriberId", "channelId", "channelName", "bellMode", "createdAt"]
+    },
+    "Playlist": {
+      "title": "Playlist",
+      "description": "Ordered collection of videos owned by a user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "channelId": { "type": "string", "maxLength": 128 },
+        "channelName": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "visibility": { "type": "string", "enum": ["public", "private", "unlisted"] },
+        "videoIds": { "type": "array" },
+        "thumbnailUrl": { "type": "string", "maxLength": 600 },
+        "isSystem": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "title", "visibility", "videoIds", "createdAt", "updatedAt"]
+    },
+    "CommunityPost": {
+      "title": "CommunityPost",
+      "description": "Creator community text, image, poll, question, or update post.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "channelId": { "type": "string", "maxLength": 128 },
+        "channelName": { "type": "string", "maxLength": 80 },
+        "channelAvatar": { "type": "string", "maxLength": 600 },
+        "type": { "type": "string", "enum": ["text", "image", "poll", "question", "update"] },
+        "content": { "type": "string", "maxLength": 2500 },
+        "imageUrl": { "type": "string", "maxLength": 600 },
+        "pollOptions": { "type": "array" },
+        "likesCount": { "type": "number" },
+        "commentsCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "channelId", "channelName", "type", "content", "likesCount", "commentsCount", "createdAt", "updatedAt"]
+    },
+    "LiveStream": {
+      "title": "LiveStream",
+      "description": "Live broadcast room metadata synchronized with WebSocket chat.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "channelId": { "type": "string", "maxLength": 128 },
+        "channelName": { "type": "string", "maxLength": 80 },
+        "channelAvatar": { "type": "string", "maxLength": 600 },
+        "title": { "type": "string", "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "thumbnailUrl": { "type": "string", "maxLength": 600 },
+        "visibility": { "type": "string", "enum": ["public", "private"] },
+        "status": { "type": "string", "enum": ["live", "ended"] },
+        "savedVideoId": { "type": "string", "maxLength": 128 },
+        "peakViewers": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "channelId", "channelName", "title", "visibility", "status", "peakViewers", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User notification entry for uploads, live streams, comments, likes, or system updates.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "recipientId": { "type": "string", "maxLength": 128 },
+        "actorId": { "type": "string", "maxLength": 128 },
+        "actorName": { "type": "string", "maxLength": 80 },
+        "actorAvatar": { "type": "string", "maxLength": 600 },
+        "type": { "type": "string", "enum": ["video", "live", "comment", "like", "system"] },
+        "message": { "type": "string", "maxLength": 300 },
+        "targetType": { "type": "string", "maxLength": 40 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "recipientId", "actorName", "type", "message", "read", "createdAt"]
+    },
+    "WatchHistoryEntry": {
+      "title": "WatchHistoryEntry",
+      "description": "Viewer watch history item.",
+      "type": "object",
+      "properties": {
+        "videoId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 140 },
+        "thumbnailUrl": { "type": "string", "maxLength": 600 },
+        "channelName": { "type": "string", "maxLength": 80 },
+        "durationSec": { "type": "number" },
+        "watchedSec": { "type": "number" },
+        "watchedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["videoId", "userId", "title", "watchedSec", "watchedAt"]
+    },
+    "DownloadEntry": {
+      "title": "DownloadEntry",
+      "description": "Metadata tracking an authorized offline download stored in IndexedDB.",
+      "type": "object",
+      "properties": {
+        "videoId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 140 },
+        "thumbnailUrl": { "type": "string", "maxLength": 600 },
+        "channelName": { "type": "string", "maxLength": 80 },
+        "quality": { "type": "string", "maxLength": 30 },
+        "fileSizeBytes": { "type": "number" },
+        "status": { "type": "string", "enum": ["completed", "deleted"] },
+        "downloadedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["videoId", "userId", "title", "quality", "fileSizeBytes", "status", "downloadedAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "User moderation or copyright report.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "reporterId": { "type": "string", "maxLength": 128 },
+        "reporterName": { "type": "string", "maxLength": 80 },
+        "targetType": { "type": "string", "enum": ["video", "comment", "channel", "copyright"] },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "targetTitle": { "type": "string", "maxLength": 200 },
+        "reason": { "type": "string", "maxLength": 120 },
+        "details": { "type": "string", "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["open", "resolved", "dismissed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "reporterId", "targetType", "targetId", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Platform video category filter.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80 },
+        "name": { "type": "string", "maxLength": 40 },
+        "order": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "order", "active", "createdAt"]
+    },
+    "PlatformSettings": {
+      "title": "PlatformSettings",
+      "description": "Global platform configuration controlled by admins.",
+      "type": "object",
+      "properties": {
+        "platformName": { "type": "string", "maxLength": 60 },
+        "tagline": { "type": "string", "maxLength": 160 },
+        "allowUploads": { "type": "boolean" },
+        "allowLive": { "type": "boolean" },
+        "maintenanceMode": { "type": "boolean" },
+        "maxUploadMb": { "type": "number" },
+        "seeded": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["platformName", "tagline", "allowUploads", "allowLive", "maintenanceMode", "maxUploadMb", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/User" }, "description": "Private user account documents." },
+    "/users/{userId}/watchHistory/{videoId}": { "schema": { "$ref": "#/entities/WatchHistoryEntry" }, "description": "User watch history." },
+    "/users/{userId}/downloads/{videoId}": { "schema": { "$ref": "#/entities/DownloadEntry" }, "description": "User download records." },
+    "/admins/{userId}": { "schema": { "$ref": "#/entities/Admin" }, "description": "Authorized platform administrators." },
+    "/channels/{channelId}": { "schema": { "$ref": "#/entities/Channel" }, "description": "Public creator channels." },
+    "/videos/{videoId}": { "schema": { "$ref": "#/entities/Video" }, "description": "Videos and Shorts metadata." },
+    "/videos/{videoId}/reactions/{userId}": { "schema": { "$ref": "#/entities/Reaction" }, "description": "Per-user video reactions." },
+    "/videos/{videoId}/comments/{commentId}": { "schema": { "$ref": "#/entities/Comment" }, "description": "Video comments and replies." },
+    "/subscriptions/{subId}": { "schema": { "$ref": "#/entities/Subscription" }, "description": "User-to-channel subscriptions." },
+    "/playlists/{playlistId}": { "schema": { "$ref": "#/entities/Playlist" }, "description": "Playlists." },
+    "/communityPosts/{postId}": { "schema": { "$ref": "#/entities/CommunityPost" }, "description": "Creator community posts." },
+    "/communityPosts/{postId}/comments/{commentId}": { "schema": { "$ref": "#/entities/Comment" }, "description": "Community post comments." },
+    "/communityPosts/{postId}/votes/{userId}": { "schema": { "$ref": "#/entities/Reaction" }, "description": "Community poll votes." },
+    "/communityPosts/{postId}/likes/{userId}": { "schema": { "$ref": "#/entities/Reaction" }, "description": "Community post likes." },
+    "/liveStreams/{streamId}": { "schema": { "$ref": "#/entities/LiveStream" }, "description": "Live stream rooms." },
+    "/notifications/{notifId}": { "schema": { "$ref": "#/entities/Notification" }, "description": "User notifications." },
+    "/reports/{reportId}": { "schema": { "$ref": "#/entities/Report" }, "description": "Moderation and copyright reports." },
+    "/categories/{catId}": { "schema": { "$ref": "#/entities/Category" }, "description": "Video categories." },
+    "/platformSettings/{settingId}": { "schema": { "$ref": "#/entities/PlatformSettings" }, "description": "Global platform configuration." }
+  }
+}
